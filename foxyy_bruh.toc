@@ -1,9 +1,10 @@
 ## Interface: 16001
 ## Title: Foxyy Bruh
-## Notes: Echo configurable words with per-conversation cooldowns and chat switches.
+## Notes: Echo configurable words or phrases with per-conversation cooldowns and chat switches.
 ## Author: Foxyy
-## Version: 1.1.1
+## Version: 1.1.6
 ## SavedVariablesPerCharacter: FoxyyBruhDB
 
+Unicode.lua
 Core.lua
 Options.lua

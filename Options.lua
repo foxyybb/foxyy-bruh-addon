@@ -78,7 +78,7 @@ function Bruh:RefreshOptions()
         row.word = word
         row.toggle:ClearAllPoints()
         row.toggle:SetPoint("TOPLEFT", 12, -150 - (index - 1) * 30)
-        row.toggle.Text:SetText(word)
+        row.toggle.Text:SetText(self:GetReply(word))
         row.toggle:SetChecked(self.db.words[word] == true)
         row.toggle:Show()
         row.remove:ClearAllPoints()
@@ -196,9 +196,9 @@ function Bruh:CreateOptions()
     panel:SetSize(660, 580)
     label(panel, "Foxyy Bruh", 16, -16, "GameFontNormalLarge")
     local description = label(panel,
-        "Echo enabled words exactly. Cooldown: 3 seconds per conversation.\n"
+        "Echo whole triggers. Cooldown: 3 seconds; chain quiet period: 6 seconds.\n"
         .. "Numbered channels and outdoor say/yell need a click. Chat lockdown skips replies.\n"
-        .. "Cooldowns limit echo chains; they do not guarantee prevention.",
+        .. "Replies preserve your configured capitalization. Maximum: 255 bytes.",
         16, -44, "GameFontHighlightSmall")
     description:SetJustifyH("LEFT")
     local scroll = CreateFrame("ScrollFrame", nil, panel, "UIPanelScrollFrameTemplate")
@@ -213,14 +213,14 @@ function Bruh:CreateOptions()
         function(checked)
             self.db.enabled = checked
         end)
-    label(content, "Words to echo", 16, -42)
-    label(content, "Add a word, switch it on/off, or remove it (including bruh).", 16, -66,
+    label(content, "Words or phrases to echo", 16, -42)
+    label(content, "Match the whole message, ignoring case and normalized spacing.", 16, -66,
         "GameFontHighlightSmall")
     self.wordInput = CreateFrame("EditBox", nil, content, "InputBoxTemplate")
     self.wordInput:SetSize(230, 28)
     self.wordInput:SetPoint("TOPLEFT", 20, -90)
     self.wordInput:SetAutoFocus(false)
-    self.wordInput:SetMaxLetters(255)
+    self.wordInput:SetMaxLetters(self.MAX_TRIGGER_BYTES)
     self.wordError = label(content, "", 20, -124, "GameFontHighlightSmall")
     self.wordError:SetTextColor(1, 0.35, 0.35)
     local function addWord()
@@ -238,9 +238,9 @@ function Bruh:CreateOptions()
     self.addWordButton = CreateFrame("Button", nil, content, "UIPanelButtonTemplate")
     self.addWordButton:SetSize(80, 26)
     self.addWordButton:SetPoint("TOPLEFT", 264, -90)
-    self.addWordButton:SetText("Add word")
+    self.addWordButton:SetText("Add trigger")
     self.addWordButton:SetScript("OnClick", addWord)
-    self.emptyWords = label(content, "No words configured. Add a word above to enable replies.",
+    self.emptyWords = label(content, "No triggers configured. Add a word or phrase above.",
         20, -154, "GameFontHighlight")
     self.chatHeading = label(content, "Chats", 16, 0)
     for _, entry in ipairs(self.chatTypes) do
